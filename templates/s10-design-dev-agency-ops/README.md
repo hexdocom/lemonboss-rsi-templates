@@ -46,6 +46,17 @@ Company control plane (`official/company-agency-ops`, read-only over execution l
 
 *(Upstream v2.7.0 Day-1 drafts contain bilingual Chinese/English sections for immediate local review.)*
 
+## Attribution & One-Click Share
+
+- **Author / Maintainer:** LemonBoss Team (`hexdocom`) · **Scenario ID:** `S10` · **License:** `lemonboss-free-v1` (docs: MIT)
+- **Shareable Install Link:** [boss.lemonai.ai/download (S10 referral)](https://boss.lemonai.ai/download/?utm_source=referral&utm_medium=referral&utm_campaign=202701_rsi_templates&utm_content=s10_referral_download&utm_term=en)
+- **Shareable Guide Link:** [S05/S06/S10 Guide (S10 referral)](https://boss.lemonai.ai/guides/industry-templates-s05-s10/?utm_source=referral&utm_medium=referral&utm_campaign=202701_rsi_templates&utm_content=s10_referral_guide&utm_term=en)
+
+```markdown
+S10 Design & Dev Agency Ops blueprint for LemonBoss v2.7.0 (macOS 13+, local-first BYO): 5 roles, mandatory quote & acceptance approval gates, inspectable JSON snapshots.
+Download: https://boss.lemonai.ai/download/?utm_source=referral&utm_medium=referral&utm_campaign=202701_rsi_templates&utm_content=s10_referral_download&utm_term=en
+```
+
 ## How to Use
 
 1. **Recommended (one-click in app):** Open LemonBoss v2.7.0 on macOS → **Explore** → select **Design & Dev Agency Ops (S10)** → confirm the permission checklist and local workspace folder.

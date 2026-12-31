@@ -45,6 +45,17 @@ Company control plane (`official/company-oss-community`, read-only over executio
 
 *(Upstream v2.7.0 Day-1 drafts contain bilingual Chinese/English sections for immediate local review.)*
 
+## Attribution & One-Click Share
+
+- **Author / Maintainer:** LemonBoss Team (`hexdocom`) · **Scenario ID:** `S06` · **License:** `lemonboss-free-v1` (docs: MIT)
+- **Shareable Install Link:** [boss.lemonai.ai/download (S06 referral)](https://boss.lemonai.ai/download/?utm_source=referral&utm_medium=referral&utm_campaign=202701_rsi_templates&utm_content=s06_referral_download&utm_term=en)
+- **Shareable Guide Link:** [S05/S06/S10 Guide (S06 referral)](https://boss.lemonai.ai/guides/industry-templates-s05-s10/?utm_source=referral&utm_medium=referral&utm_campaign=202701_rsi_templates&utm_content=s06_referral_guide&utm_term=en)
+
+```markdown
+S06 Open-Source Community & Release Ops blueprint for LemonBoss v2.7.0 (macOS 13+, local-first BYO): 4 roles, mandatory release-notes gate, inspectable JSON snapshots.
+Download: https://boss.lemonai.ai/download/?utm_source=referral&utm_medium=referral&utm_campaign=202701_rsi_templates&utm_content=s06_referral_download&utm_term=en
+```
+
 ## How to Use
 
 1. **Recommended (one-click in app):** Open LemonBoss v2.7.0 on macOS → **Explore** → select **Open-Source Community & Release Ops (S06)** → confirm the permission checklist and local workspace folder.

@@ -17,6 +17,18 @@ Thank you for contributing open, sanitized templates for **LemonBoss v2.7.0** on
 5. **No secrets or personal data:** Never commit API keys, tokens, private keys, cookies, webhook URLs, local filesystem paths, internal IP addresses, customer records, or non-official email addresses.
 6. **Accurate platform copy:** LemonBoss currently targets **macOS 13+ desktop** (Apple Silicon `arm64` and Intel `x64`). Do not claim unshipped operating systems or fabricated efficiency numbers.
 
+## Author Attribution & Share Links
+
+There is no invite-code or credit-referral program in LemonBoss — desktop local BYO is free forever. Contributors are credited directly with their author block instead:
+
+```markdown
+- **Author:** @your-github-handle
+- **License:** MIT / lemonboss-free-v1
+- **Share & Launch Link:** `https://boss.lemonai.ai/download/?utm_source=referral&utm_medium=referral&utm_campaign=202701_rsi_templates&utm_content=<slug>_referral_download&utm_term=en`
+```
+
+Please stick to lowercase `[a-z0-9_]` UTM values, keep `utm_source=referral&utm_medium=referral`, avoid `sk*`/`pk*` prefixes in `utm_content`, and never embed personal emails or tracking identifiers.
+
 ## Submitting a change
 
 1. Fork this repository and add your template under `templates/<scenario-slug>/`.

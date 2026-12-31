@@ -48,6 +48,17 @@ Company control plane (`official/company-recruiting-studio`, read-only over exec
 
 *(Upstream v2.7.0 Day-1 drafts contain bilingual Chinese/English sections for immediate local review.)*
 
+## Attribution & One-Click Share
+
+- **Author / Maintainer:** LemonBoss Team (`hexdocom`) · **Scenario ID:** `S07` · **License:** `lemonboss-free-v1` (docs: MIT)
+- **Shareable Install Link:** [boss.lemonai.ai/download (S07 referral)](https://boss.lemonai.ai/download/?utm_source=referral&utm_medium=referral&utm_campaign=202701_rsi_templates&utm_content=s07_referral_download&utm_term=en)
+- **Shareable Guide Link:** [S07/S08/S09 Guide (S07 referral)](https://boss.lemonai.ai/guides/industry-templates-s07-s09/?utm_source=referral&utm_medium=referral&utm_campaign=202701_rsi_templates&utm_content=s07_referral_guide&utm_term=en)
+
+```markdown
+S07 Recruiting Studio blueprint for LemonBoss v2.7.0 (macOS 13+, local-first BYO): 6 roles, mandatory outreach & candidate-data approval gates, inspectable JSON snapshots.
+Download: https://boss.lemonai.ai/download/?utm_source=referral&utm_medium=referral&utm_campaign=202701_rsi_templates&utm_content=s07_referral_download&utm_term=en
+```
+
 ## How to Use
 
 1. **Recommended (one-click in app):** Open LemonBoss v2.7.0 on macOS → **Explore** → select **Recruiting Studio (S07)** → confirm the permission checklist and local workspace folder.

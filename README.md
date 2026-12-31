@@ -59,6 +59,23 @@ You can also open `boss-template.pipeline.json`, `pipeline.json`, and `boss-temp
 
 ---
 
+## Attribution & One-Click Share (No Invite Codes)
+
+LemonBoss desktop (local-first BYO) is **free forever** with no account-credit or invite-code system. Every official template carries clear author attribution and a clean share link carrying Canonical UTM (`utm_source=referral&utm_medium=referral`) so community maintainers can measure which blueprints actually help founders get started:
+
+- **Author / Maintainer:** LemonBoss Team (`hexdocom`) — community PR contributors are credited by `@github-handle` directly in the template table and folder README.
+- **License:** Repository docs & starter kit under [MIT License](./LICENSE); upstream `.lbtemplate` manifests ship under `lemonboss-free-v1`.
+- **Shareable Download Link (Referral UTM):** `https://boss.lemonai.ai/download/?utm_source=referral&utm_medium=referral&utm_campaign=202701_rsi_templates&utm_content=root_referral_download&utm_term=en`
+- **Shareable English Overview Link (Referral UTM):** `https://boss.lemonai.ai/en/?utm_source=referral&utm_medium=referral&utm_campaign=202701_rsi_templates&utm_content=root_referral_enhome&utm_term=en`
+
+Copy-paste Markdown snippet for docs, newsletters, or awesome-lists:
+
+```markdown
+- [LemonBoss RSI AI Company Templates (S06/S07/S10)](https://github.com/hexdocom/lemonboss-rsi-templates) — Open `.lbtemplate` blueprints & JSON snapshots for local-first BYO AI teams on macOS 13+ ([download](https://boss.lemonai.ai/download/?utm_source=referral&utm_medium=referral&utm_campaign=202701_rsi_templates&utm_content=root_referral_download&utm_term=en) · [overview](https://boss.lemonai.ai/en/?utm_source=referral&utm_medium=referral&utm_campaign=202701_rsi_templates&utm_content=root_referral_enhome&utm_term=en))
+```
+
+---
+
 ## Guides & References
 
 - [Industry Templates Guide (S05 / S06 / S10)](https://boss.lemonai.ai/guides/industry-templates-s05-s10/?utm_source=github&utm_medium=readme&utm_campaign=202701_rsi_templates&utm_content=root_guide_s05_s10&utm_term=en)
