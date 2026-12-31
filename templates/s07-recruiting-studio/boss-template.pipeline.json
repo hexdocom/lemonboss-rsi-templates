@@ -1,0 +1,323 @@
+{
+  "id": "official/recruiting-boss",
+  "name": "Recruiting Studio",
+  "version": "1.0.0",
+  "engine": ">=2.0.0 <3.0.0",
+  "category": "operations",
+  "license": "lemonboss-free-v1",
+  "summary": "Turnkey S07 recruiting studio workflow covering role breakdown, authorized public sourcing, screening, personalized outreach drafts, interview notes, and data-deletion hygiene in local artifact mode.",
+  "parameters": [
+    {
+      "key": "workspacePath",
+      "type": "path",
+      "label": "Recruiting Workspace Folder",
+      "description": "Local folder for role profiles, authorized shortlists, outreach drafts, and interview notes.",
+      "required": true
+    },
+    {
+      "key": "studioName",
+      "type": "string",
+      "label": "Studio Name",
+      "description": "Display name used on role profiles and recommendation briefs.",
+      "required": false,
+      "default": "Talent Search Studio"
+    },
+    {
+      "key": "timezone",
+      "type": "string",
+      "label": "Schedule Timezone",
+      "description": "Timezone for interview prep reminders and weekly funnel summaries.",
+      "required": false,
+      "default": "Asia/Shanghai"
+    },
+    {
+      "key": "dailyBudgetUsd",
+      "type": "number",
+      "label": "Daily Budget Limit (USD)",
+      "description": "Daily spending limit for sourcing prep and candidate briefing drafts.",
+      "required": false,
+      "default": 18
+    }
+  ],
+  "connectors": [
+    {
+      "id": "feishu",
+      "required": false,
+      "scopes": [
+        "im:message:send"
+      ],
+      "purpose": "Optional internal notifications for interview reminders and outreach approvals."
+    },
+    {
+      "id": "calendar",
+      "required": false,
+      "scopes": [
+        "events:write"
+      ],
+      "purpose": "Optional calendar scheduling after approval; not required for local offline use."
+    }
+  ],
+  "roles": [
+    {
+      "id": "jd-analyst",
+      "label": "JD Analyst",
+      "skill": "skills/jd-analyst/SKILL.md",
+      "preferredAgents": [
+        "gemini",
+        "claude",
+        "codex"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "intake"
+    },
+    {
+      "id": "sourcer",
+      "label": "Sourcer",
+      "skill": "skills/sourcer/SKILL.md",
+      "preferredAgents": [
+        "gemini",
+        "claude",
+        "codex"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "sourcing"
+    },
+    {
+      "id": "screener",
+      "label": "Screener",
+      "skill": "skills/screener/SKILL.md",
+      "preferredAgents": [
+        "claude",
+        "codex",
+        "gemini"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "screening"
+    },
+    {
+      "id": "outreach",
+      "label": "Outreach",
+      "skill": "skills/outreach/SKILL.md",
+      "preferredAgents": [
+        "claude",
+        "gemini",
+        "codex"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "outreach"
+    },
+    {
+      "id": "coordinator",
+      "label": "Coordinator",
+      "skill": "skills/coordinator/SKILL.md",
+      "preferredAgents": [
+        "gemini",
+        "claude",
+        "codex"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "coordination"
+    },
+    {
+      "id": "analyst",
+      "label": "Analyst",
+      "skill": "skills/analyst/SKILL.md",
+      "preferredAgents": [
+        "gemini",
+        "claude",
+        "codex"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "review"
+    }
+  ],
+  "queues": [
+    {
+      "id": "jd",
+      "file": "docs/jd-and-profiles.md",
+      "schema": "recruiting-jd-v1"
+    },
+    {
+      "id": "shortlist",
+      "file": "docs/candidate-shortlist.md",
+      "schema": "recruiting-shortlist-v1"
+    },
+    {
+      "id": "interviews",
+      "file": "docs/interviews-and-feedback.md",
+      "schema": "recruiting-interviews-v1"
+    }
+  ],
+  "automations": [
+    {
+      "id": "weekly-recruiting-review",
+      "type": "cron",
+      "expression": "0 18 * * 5",
+      "timezone": "{{timezone}}",
+      "role": "analyst",
+      "enabled": true
+    }
+  ],
+  "permissions": {
+    "filesystem": [
+      "{{workspacePath}}",
+      "{{bossDir}}"
+    ],
+    "network": [],
+    "autoActions": [
+      "jd.analyze",
+      "candidate.source_public",
+      "candidate.score",
+      "draft.generate",
+      "queue.update",
+      "metrics.collect"
+    ],
+    "approvalRequired": [
+      "outreach.send",
+      "compensation.communicate",
+      "candidate_data.retain",
+      "publish.external",
+      "budget.override"
+    ]
+  },
+  "scaffold": [
+    "target/target.md",
+    "docs/jd-and-profiles.md",
+    "docs/candidate-shortlist.md",
+    "docs/interviews-and-feedback.md",
+    "artifacts/day1-jd-talent-profile.md",
+    "artifacts/day1-outreach-draft-pack.md",
+    "artifacts/day1-data-retention-and-deletion.md"
+  ],
+  "allowDerivative": true,
+  "changelog": "v1.0.0: Official S07 recruiting studio template with mandatory outreach/data approval gates in zero-config local artifact mode.",
+  "pipeline": {
+    "schemaVersion": 1,
+    "id": "recruiting-boss",
+    "name": "Recruiting Studio",
+    "version": "1.0.0",
+    "targetRef": "TARGET.md",
+    "deliveryContract": "artifact_only",
+    "limits": {
+      "maxDailyDispatches": 36,
+      "budgetTimezone": "Asia/Shanghai",
+      "circuitBreakerMaxAttempts": 2,
+      "maxLoadPerCore": 3,
+      "watchdogIntervalMinutes": 15,
+      "replenishNoGapLimit": 2
+    },
+    "roles": {
+      "jd-analyst": {
+        "botId": "bot-recruiting-jd-analyst",
+        "model": "flash_lite",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      },
+      "sourcer": {
+        "botId": "bot-recruiting-sourcer",
+        "model": "flash",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      },
+      "screener": {
+        "botId": "bot-recruiting-screener",
+        "model": "pro",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      },
+      "outreach": {
+        "botId": "bot-recruiting-outreach",
+        "model": "flash",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      },
+      "coordinator": {
+        "botId": "bot-recruiting-coordinator",
+        "model": "flash_lite",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      },
+      "analyst": {
+        "botId": "bot-recruiting-analyst",
+        "model": "flash",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      }
+    },
+    "stages": [
+      {
+        "id": "jd-breakdown",
+        "priority": 10,
+        "role": "jd-analyst",
+        "guard": {
+          "queueNonEmpty": "jd-inbox"
+        },
+        "outputQueue": "sourcing-queue"
+      },
+      {
+        "id": "public-sourcing",
+        "priority": 20,
+        "role": "sourcer",
+        "guard": {
+          "queueNonEmpty": "sourcing-queue"
+        },
+        "outputQueue": "screening-queue"
+      },
+      {
+        "id": "candidate-screening",
+        "priority": 30,
+        "role": "screener",
+        "guard": {
+          "queueNonEmpty": "screening-queue"
+        },
+        "outputQueue": "outreach-draft-queue"
+      },
+      {
+        "id": "outreach-approval",
+        "priority": 40,
+        "role": "outreach",
+        "guard": {
+          "queueNonEmpty": "outreach-draft-queue"
+        },
+        "approvalGate": "mandatory",
+        "outputQueue": "interview-queue"
+      },
+      {
+        "id": "interview-coordination",
+        "priority": 50,
+        "role": "coordinator",
+        "guard": {
+          "queueNonEmpty": "interview-queue"
+        },
+        "approvalGate": "mandatory",
+        "outputQueue": "completed-hires-queue"
+      },
+      {
+        "id": "talent-review",
+        "priority": 60,
+        "role": "analyst",
+        "trigger": {
+          "afterStage": "interview-coordination",
+          "delayHours": [
+            24
+          ]
+        },
+        "outputQueue": "jd-inbox",
+        "canProposePipelineRevision": true,
+        "updatesTargetNotes": true
+      }
+    ]
+  }
+}

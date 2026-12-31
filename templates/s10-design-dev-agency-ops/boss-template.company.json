@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 2,
+  "kind": "company",
+  "id": "official/company-agency-ops",
+  "name": "Design & Dev Agency Ops (S10)",
+  "version": "1.0.0",
+  "engine": ">=2.0.0 <3.0.0",
+  "category": "operations",
+  "license": "lemonboss-free-v1",
+  "summary": "Ready-to-run design and development agency company with an AI Chief of Staff and Business Review Coach, lead-to-billing workflow, approval gates on quotes and client deliverables, and zero required external accounts.",
+  "tags": [
+    "company",
+    "s10",
+    "agency",
+    "studio",
+    "zero-config",
+    "artifact-only",
+    "guardrail-b"
+  ],
+  "visibility": "public",
+  "parameters": [
+    {
+      "key": "companyName",
+      "type": "string",
+      "label": "Studio Name",
+      "description": "Display name for your design and development agency.",
+      "required": true
+    },
+    {
+      "key": "workspacePath",
+      "type": "path",
+      "label": "Agency Workspace Folder",
+      "description": "Local folder for leads, quotes, weekly client reports, and case study drafts.",
+      "required": true
+    },
+    {
+      "key": "timezone",
+      "type": "string",
+      "label": "Schedule Timezone",
+      "description": "Timezone for weekly milestone reports and review check-ins.",
+      "required": false,
+      "default": "Asia/Shanghai"
+    },
+    {
+      "key": "dailyBudgetUsd",
+      "type": "number",
+      "label": "Daily Budget Limit (USD)",
+      "description": "Combined daily spending limit across client prep and delivery tracking.",
+      "required": false,
+      "default": 20
+    }
+  ],
+  "connectors": [
+    {
+      "id": "feishu",
+      "required": false,
+      "scopes": [
+        "im:message:send"
+      ],
+      "purpose": "Optional internal notifications for weekly reports and quote sign-offs."
+    },
+    {
+      "id": "stripe",
+      "required": false,
+      "scopes": [
+        "invoices:read"
+      ],
+      "purpose": "Optional invoice status checks; not required for local offline use."
+    }
+  ],
+  "permissions": {
+    "filesystem": [
+      "{{bossDir}}",
+      "{{workspacePath}}"
+    ],
+    "network": [],
+    "autoActions": [
+      "reflection.schedule",
+      "meta_review.schedule",
+      "meta_artifact.propose",
+      "needs_you.escalate"
+    ],
+    "approvalRequired": [
+      "outreach.send",
+      "pricing_or_policy.change",
+      "publish.external",
+      "billing.refund",
+      "budget.override"
+    ]
+  },
+  "layering": {
+    "immutableIntent": [
+      "TARGET.md",
+      "contracts/**"
+    ],
+    "sharedSoftRules": [
+      "control-plane/reflection.md",
+      "control-plane/meta-review.md",
+      "control-plane/smb-roles.json",
+      "sop/*.md",
+      "evals/**",
+      "metrics/**",
+      "SOUL.md",
+      "skills/**"
+    ],
+    "privateState": [
+      "MEMORY.md",
+      "memory/private/**",
+      "*.log",
+      "logs/**",
+      "l4-improvement-trace.jsonl",
+      ".env*",
+      "vault/**"
+    ]
+  },
+  "allowDerivative": true,
+  "companySpec": {
+    "industryId": "custom",
+    "defaultNorthStar": "Respond to new leads quickly, quote transparently, deliver milestones on schedule, and turn finished work into case studies.",
+    "controlPlane": {
+      "ceoBot": {
+        "ref": {
+          "templateId": "official/bot-ceo-l4",
+          "versionRange": "^1.0.0"
+        },
+        "displayNameTemplate": "AI Chief of Staff"
+      },
+      "metaBot": {
+        "ref": {
+          "templateId": "official/bot-meta-l5",
+          "versionRange": "^1.0.0"
+        },
+        "displayNameTemplate": "Business Review Coach",
+        "reviewSchedule": {
+          "enabled": true,
+          "cron": "35 22 * * *",
+          "timezone": "Asia/Shanghai"
+        },
+        "traceReadOnlyScope": {
+          "allowReadL4Trace": true,
+          "writeL4TraceForbidden": true,
+          "allowedArtifactTargets": [
+            "meta-artifacts/**"
+          ]
+        }
+      },
+      "governance": {
+        "safetyTier": "B",
+        "globalQuota": {
+          "dailyBudgetUsd": 20,
+          "maxConcurrentPipelines": 2,
+          "maxDailyDispatchesTotal": 40,
+          "budgetTimezone": "Asia/Shanghai"
+        },
+        "busDefaults": {
+          "defaultLeaseTtlSec": 900,
+          "defaultMaxRetries": 2,
+          "watchdogIntervalMinutes": 15,
+          "autoHealDailyCap": 8
+        },
+        "reflectionSchedule": {
+          "enabled": true,
+          "cron": "0 22 * * *",
+          "timezone": "Asia/Shanghai",
+          "templatePath": "control-plane/reflection.md"
+        },
+        "rsiHypothesisLedger": {
+          "enabled": true,
+          "ledgerRelativePath": "target/rsi-hypothesis-ledger.md",
+          "autoVerifyWindowHours": 72
+        }
+      },
+      "companyConfigSchema": [
+        {
+          "key": "companyName",
+          "type": "string",
+          "label": "Studio Name",
+          "description": "Display name for your design and development agency.",
+          "required": true
+        },
+        {
+          "key": "workspacePath",
+          "type": "path",
+          "label": "Agency Workspace Folder",
+          "description": "Local folder for leads, quotes, weekly client reports, and case study drafts.",
+          "required": true
+        },
+        {
+          "key": "timezone",
+          "type": "string",
+          "label": "Schedule Timezone",
+          "description": "Timezone for weekly milestone reports and review check-ins.",
+          "required": false,
+          "default": "Asia/Shanghai"
+        },
+        {
+          "key": "dailyBudgetUsd",
+          "type": "number",
+          "label": "Daily Budget Limit (USD)",
+          "description": "Combined daily spending limit across client prep and delivery tracking.",
+          "required": false,
+          "default": 20
+        }
+      ],
+      "vaultSlots": [
+        {
+          "key": "BILLING_STATUS_TOKEN",
+          "label": "Billing Connection",
+          "required": false,
+          "purpose": "Optional connection for checking invoice status once enabled."
+        }
+      ]
+    },
+    "uses": {
+      "pipelines": [
+        {
+          "alias": "agency-ops",
+          "ref": {
+            "templateId": "official/agency-ops-boss",
+            "versionRange": "^1.0.0"
+          },
+          "required": true,
+          "defaultEnabled": true,
+          "paramBindings": {
+            "workspacePath": "{{company.workspacePath}}",
+            "timezone": "{{company.timezone}}",
+            "dailyBudgetUsd": "{{company.dailyBudgetUsd}}"
+          },
+          "botSharing": "isolated"
+        }
+      ]
+    },
+    "crossPipelineRelays": []
+  }
+}

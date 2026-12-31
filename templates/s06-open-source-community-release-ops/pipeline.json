@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "oss-community-boss",
+  "name": "Open-Source Community & Release Ops",
+  "version": "1.0.0",
+  "targetRef": "TARGET.md",
+  "deliveryContract": "artifact_only",
+  "limits": {
+    "maxDailyDispatches": 30,
+    "budgetTimezone": "Asia/Shanghai",
+    "circuitBreakerMaxAttempts": 2,
+    "maxLoadPerCore": 3,
+    "watchdogIntervalMinutes": 15,
+    "replenishNoGapLimit": 2
+  },
+  "roles": {
+    "triage": {
+      "botId": "bot-oss-triage",
+      "model": "flash",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    },
+    "docs": {
+      "botId": "bot-oss-docs",
+      "model": "flash",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    },
+    "release-notes": {
+      "botId": "bot-oss-release-notes",
+      "model": "pro",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    },
+    "community-steward": {
+      "botId": "bot-oss-community-steward",
+      "model": "flash_lite",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    }
+  },
+  "stages": [
+    {
+      "id": "issue-triage",
+      "priority": 10,
+      "role": "triage",
+      "guard": {
+        "queueNonEmpty": "issue-inbox"
+      },
+      "outputQueue": "fix-suggestion-queue"
+    },
+    {
+      "id": "docs-sync",
+      "priority": 20,
+      "role": "docs",
+      "guard": {
+        "queueNonEmpty": "fix-suggestion-queue"
+      },
+      "outputQueue": "release-draft-queue"
+    },
+    {
+      "id": "release-notes-gate",
+      "priority": 30,
+      "role": "release-notes",
+      "guard": {
+        "queueNonEmpty": "release-draft-queue"
+      },
+      "approvalGate": "mandatory",
+      "outputQueue": "release-ready-queue"
+    },
+    {
+      "id": "community-digest",
+      "priority": 40,
+      "role": "community-steward",
+      "trigger": {
+        "cron": "0 10 * * 1"
+      },
+      "outputQueue": "issue-inbox",
+      "canProposePipelineRevision": true,
+      "updatesTargetNotes": true
+    }
+  ]
+}

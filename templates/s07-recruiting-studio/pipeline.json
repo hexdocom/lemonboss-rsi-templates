@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "recruiting-boss",
+  "name": "Recruiting Studio",
+  "version": "1.0.0",
+  "targetRef": "TARGET.md",
+  "deliveryContract": "artifact_only",
+  "limits": {
+    "maxDailyDispatches": 36,
+    "budgetTimezone": "Asia/Shanghai",
+    "circuitBreakerMaxAttempts": 2,
+    "maxLoadPerCore": 3,
+    "watchdogIntervalMinutes": 15,
+    "replenishNoGapLimit": 2
+  },
+  "roles": {
+    "jd-analyst": {
+      "botId": "bot-recruiting-jd-analyst",
+      "model": "flash_lite",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    },
+    "sourcer": {
+      "botId": "bot-recruiting-sourcer",
+      "model": "flash",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    },
+    "screener": {
+      "botId": "bot-recruiting-screener",
+      "model": "pro",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    },
+    "outreach": {
+      "botId": "bot-recruiting-outreach",
+      "model": "flash",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    },
+    "coordinator": {
+      "botId": "bot-recruiting-coordinator",
+      "model": "flash_lite",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    },
+    "analyst": {
+      "botId": "bot-recruiting-analyst",
+      "model": "flash",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    }
+  },
+  "stages": [
+    {
+      "id": "jd-breakdown",
+      "priority": 10,
+      "role": "jd-analyst",
+      "guard": {
+        "queueNonEmpty": "jd-inbox"
+      },
+      "outputQueue": "sourcing-queue"
+    },
+    {
+      "id": "public-sourcing",
+      "priority": 20,
+      "role": "sourcer",
+      "guard": {
+        "queueNonEmpty": "sourcing-queue"
+      },
+      "outputQueue": "screening-queue"
+    },
+    {
+      "id": "candidate-screening",
+      "priority": 30,
+      "role": "screener",
+      "guard": {
+        "queueNonEmpty": "screening-queue"
+      },
+      "outputQueue": "outreach-draft-queue"
+    },
+    {
+      "id": "outreach-approval",
+      "priority": 40,
+      "role": "outreach",
+      "guard": {
+        "queueNonEmpty": "outreach-draft-queue"
+      },
+      "approvalGate": "mandatory",
+      "outputQueue": "interview-queue"
+    },
+    {
+      "id": "interview-coordination",
+      "priority": 50,
+      "role": "coordinator",
+      "guard": {
+        "queueNonEmpty": "interview-queue"
+      },
+      "approvalGate": "mandatory",
+      "outputQueue": "completed-hires-queue"
+    },
+    {
+      "id": "talent-review",
+      "priority": 60,
+      "role": "analyst",
+      "trigger": {
+        "afterStage": "interview-coordination",
+        "delayHours": [
+          24
+        ]
+      },
+      "canProposePipelineRevision": true,
+      "updatesTargetNotes": true,
+      "outputQueue": "jd-inbox"
+    }
+  ]
+}

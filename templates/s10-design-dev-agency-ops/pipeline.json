@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "id": "agency-ops-boss",
+  "name": "Design & Dev Agency Ops",
+  "version": "1.0.0",
+  "targetRef": "TARGET.md",
+  "deliveryContract": "artifact_only",
+  "limits": {
+    "maxDailyDispatches": 36,
+    "budgetTimezone": "Asia/Shanghai",
+    "circuitBreakerMaxAttempts": 2,
+    "maxLoadPerCore": 3,
+    "watchdogIntervalMinutes": 15,
+    "replenishNoGapLimit": 2
+  },
+  "roles": {
+    "lead-qualifier": {
+      "botId": "bot-agency-lead-qualifier",
+      "model": "flash_lite",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    },
+    "estimator": {
+      "botId": "bot-agency-estimator",
+      "model": "pro",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    },
+    "project-manager": {
+      "botId": "bot-agency-pm",
+      "model": "flash",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    },
+    "account-manager": {
+      "botId": "bot-agency-account-manager",
+      "model": "flash",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    },
+    "case-writer": {
+      "botId": "bot-agency-case-writer",
+      "model": "flash",
+      "maxTurns": 10,
+      "maxAgeDays": 7,
+      "subagentPolicy": "off"
+    }
+  },
+  "stages": [
+    {
+      "id": "lead-intake",
+      "priority": 10,
+      "role": "lead-qualifier",
+      "guard": {
+        "queueNonEmpty": "lead-inbox"
+      },
+      "outputQueue": "estimate-queue"
+    },
+    {
+      "id": "estimate-proposal",
+      "priority": 20,
+      "role": "estimator",
+      "guard": {
+        "queueNonEmpty": "estimate-queue"
+      },
+      "approvalGate": "mandatory",
+      "outputQueue": "active-projects-queue"
+    },
+    {
+      "id": "milestone-tracking",
+      "priority": 30,
+      "role": "project-manager",
+      "guard": {
+        "queueNonEmpty": "active-projects-queue"
+      },
+      "outputQueue": "delivery-review-queue"
+    },
+    {
+      "id": "acceptance-and-billing",
+      "priority": 40,
+      "role": "account-manager",
+      "guard": {
+        "queueNonEmpty": "delivery-review-queue"
+      },
+      "approvalGate": "mandatory",
+      "outputQueue": "completed-projects-queue"
+    },
+    {
+      "id": "case-study-wrap",
+      "priority": 50,
+      "role": "case-writer",
+      "trigger": {
+        "afterStage": "acceptance-and-billing",
+        "delayHours": [
+          24
+        ]
+      },
+      "outputQueue": "lead-inbox",
+      "canProposePipelineRevision": true,
+      "updatesTargetNotes": true
+    }
+  ]
+}

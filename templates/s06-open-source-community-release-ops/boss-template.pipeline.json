@@ -1,0 +1,261 @@
+{
+  "id": "official/oss-community-boss",
+  "name": "Open-Source Community & Release Ops",
+  "version": "1.0.0",
+  "engine": ">=2.0.0 <3.0.0",
+  "category": "operations",
+  "license": "lemonboss-free-v1",
+  "summary": "Turnkey S06 open-source maintainer workflow for issue triage, documentation sync, release notes drafts, and weekly community digests. Works offline in local artifact mode with optional connector enhancement.",
+  "parameters": [
+    {
+      "key": "workspacePath",
+      "type": "path",
+      "label": "Community Workspace Folder",
+      "description": "Local folder for triage checklists, release note drafts, and weekly digests.",
+      "required": true
+    },
+    {
+      "key": "projectName",
+      "type": "string",
+      "label": "Project Name",
+      "description": "Display name used in release notes drafts and contributor thank-you digests.",
+      "required": false,
+      "default": "Open Source Project"
+    },
+    {
+      "key": "timezone",
+      "type": "string",
+      "label": "Schedule Timezone",
+      "description": "Timezone for weekly community digests and review check-ins.",
+      "required": false,
+      "default": "Asia/Shanghai"
+    },
+    {
+      "key": "dailyBudgetUsd",
+      "type": "number",
+      "label": "Daily Budget Limit (USD)",
+      "description": "Daily spending limit for triage, documentation, and release note drafts.",
+      "required": false,
+      "default": 15
+    }
+  ],
+  "connectors": [
+    {
+      "id": "github",
+      "required": false,
+      "scopes": [
+        "issues:read",
+        "pull_requests:read"
+      ],
+      "purpose": "Optional issue and release draft sync; not required for local offline use."
+    },
+    {
+      "id": "discord",
+      "required": false,
+      "scopes": [
+        "messages:read",
+        "channels:read"
+      ],
+      "purpose": "Optional community question gathering for weekly digests."
+    }
+  ],
+  "roles": [
+    {
+      "id": "triage",
+      "label": "问题分诊 / Issue Triage",
+      "skill": "skills/triage/SKILL.md",
+      "preferredAgents": [
+        "claude",
+        "codex",
+        "gemini"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "triage"
+    },
+    {
+      "id": "docs",
+      "label": "文档同步 / Docs Maintainer",
+      "skill": "skills/docs/SKILL.md",
+      "preferredAgents": [
+        "gemini",
+        "claude",
+        "codex"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "docs"
+    },
+    {
+      "id": "release-notes",
+      "label": "发版说明 / Release Notes",
+      "skill": "skills/release-notes/SKILL.md",
+      "preferredAgents": [
+        "claude",
+        "codex",
+        "gemini"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "release"
+    },
+    {
+      "id": "community-steward",
+      "label": "社区运营 / Community Steward",
+      "skill": "skills/community-steward/SKILL.md",
+      "preferredAgents": [
+        "gemini",
+        "claude",
+        "codex"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "community"
+    }
+  ],
+  "queues": [
+    {
+      "id": "triage",
+      "file": "docs/issue-triage.md",
+      "schema": "oss-triage-v1"
+    },
+    {
+      "id": "docs",
+      "file": "docs/docs-sync.md",
+      "schema": "oss-docs-sync-v1"
+    },
+    {
+      "id": "digest",
+      "file": "docs/community-digest.md",
+      "schema": "oss-digest-v1"
+    }
+  ],
+  "automations": [
+    {
+      "id": "weekly-community-digest",
+      "type": "cron",
+      "expression": "0 10 * * 1",
+      "timezone": "{{timezone}}",
+      "role": "community-steward",
+      "enabled": true
+    }
+  ],
+  "permissions": {
+    "filesystem": [
+      "{{workspacePath}}",
+      "{{bossDir}}"
+    ],
+    "network": [],
+    "autoActions": [
+      "ticket.classify",
+      "draft.generate",
+      "artifact.verify",
+      "queue.update",
+      "metrics.collect"
+    ],
+    "approvalRequired": [
+      "release.publish",
+      "pricing_or_policy.change",
+      "community.announcement",
+      "budget.override"
+    ]
+  },
+  "scaffold": [
+    "target/target.md",
+    "docs/issue-triage.md",
+    "docs/docs-sync.md",
+    "docs/community-digest.md",
+    "artifacts/day1-issue-triage-checklist.md",
+    "artifacts/day1-release-notes-draft.md",
+    "artifacts/day1-community-digest.md"
+  ],
+  "allowDerivative": true,
+  "changelog": "v1.0.0: Official S06 open-source community and release notes template in offline-ready local artifact mode.",
+  "pipeline": {
+    "schemaVersion": 1,
+    "id": "oss-community-boss",
+    "name": "Open-Source Community & Release Ops",
+    "version": "1.0.0",
+    "targetRef": "TARGET.md",
+    "deliveryContract": "artifact_only",
+    "limits": {
+      "maxDailyDispatches": 30,
+      "budgetTimezone": "Asia/Shanghai",
+      "circuitBreakerMaxAttempts": 2,
+      "maxLoadPerCore": 3,
+      "watchdogIntervalMinutes": 15,
+      "replenishNoGapLimit": 2
+    },
+    "roles": {
+      "triage": {
+        "botId": "bot-oss-triage",
+        "model": "flash",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      },
+      "docs": {
+        "botId": "bot-oss-docs",
+        "model": "flash",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      },
+      "release-notes": {
+        "botId": "bot-oss-release-notes",
+        "model": "pro",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      },
+      "community-steward": {
+        "botId": "bot-oss-community-steward",
+        "model": "flash_lite",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      }
+    },
+    "stages": [
+      {
+        "id": "issue-triage",
+        "priority": 10,
+        "role": "triage",
+        "guard": {
+          "queueNonEmpty": "issue-inbox"
+        },
+        "outputQueue": "fix-suggestion-queue"
+      },
+      {
+        "id": "docs-sync",
+        "priority": 20,
+        "role": "docs",
+        "guard": {
+          "queueNonEmpty": "fix-suggestion-queue"
+        },
+        "outputQueue": "release-draft-queue"
+      },
+      {
+        "id": "release-notes-gate",
+        "priority": 30,
+        "role": "release-notes",
+        "guard": {
+          "queueNonEmpty": "release-draft-queue"
+        },
+        "approvalGate": "mandatory",
+        "outputQueue": "release-ready-queue"
+      },
+      {
+        "id": "community-digest",
+        "priority": 40,
+        "role": "community-steward",
+        "trigger": {
+          "cron": "0 10 * * 1"
+        },
+        "outputQueue": "issue-inbox",
+        "canProposePipelineRevision": true,
+        "updatesTargetNotes": true
+      }
+    ]
+  }
+}

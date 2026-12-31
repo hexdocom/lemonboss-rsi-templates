@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 2,
+  "kind": "company",
+  "id": "official/company-recruiting-studio",
+  "name": "Recruiting Studio (S07)",
+  "version": "1.0.0",
+  "engine": ">=2.0.0 <3.0.0",
+  "category": "operations",
+  "license": "lemonboss-free-v1",
+  "summary": "Ready-to-run recruiting studio company with an AI Chief of Staff and Business Review Coach, role breakdown to interview feedback workflow, mandatory outreach and candidate-data approval gates, and zero required external accounts.",
+  "tags": [
+    "company",
+    "s07",
+    "recruiting",
+    "headhunter",
+    "zero-config",
+    "artifact-only",
+    "guardrail-b"
+  ],
+  "visibility": "public",
+  "parameters": [
+    {
+      "key": "companyName",
+      "type": "string",
+      "label": "Studio Name",
+      "description": "Display name for your recruiting studio.",
+      "required": true
+    },
+    {
+      "key": "workspacePath",
+      "type": "path",
+      "label": "Recruiting Workspace Folder",
+      "description": "Local folder for role profiles, authorized shortlists, and draft messages.",
+      "required": true
+    },
+    {
+      "key": "timezone",
+      "type": "string",
+      "label": "Schedule Timezone",
+      "description": "Timezone for interview reminders and weekly review check-ins.",
+      "required": false,
+      "default": "Asia/Shanghai"
+    },
+    {
+      "key": "dailyBudgetUsd",
+      "type": "number",
+      "label": "Daily Budget Limit (USD)",
+      "description": "Combined daily spending limit across sourcing prep and review notes.",
+      "required": false,
+      "default": 18
+    }
+  ],
+  "connectors": [
+    {
+      "id": "feishu",
+      "required": false,
+      "scopes": [
+        "im:message:send"
+      ],
+      "purpose": "Optional internal notifications for interview reminders and outreach sign-offs."
+    },
+    {
+      "id": "calendar",
+      "required": false,
+      "scopes": [
+        "events:write"
+      ],
+      "purpose": "Optional calendar scheduling after approval; not required for local offline use."
+    }
+  ],
+  "permissions": {
+    "filesystem": [
+      "{{bossDir}}",
+      "{{workspacePath}}"
+    ],
+    "network": [],
+    "autoActions": [
+      "reflection.schedule",
+      "meta_review.schedule",
+      "meta_artifact.propose",
+      "needs_you.escalate"
+    ],
+    "approvalRequired": [
+      "outreach.send",
+      "compensation.communicate",
+      "candidate_data.retain",
+      "publish.external",
+      "budget.override"
+    ]
+  },
+  "layering": {
+    "immutableIntent": [
+      "TARGET.md",
+      "contracts/**"
+    ],
+    "sharedSoftRules": [
+      "control-plane/reflection.md",
+      "control-plane/meta-review.md",
+      "control-plane/smb-roles.json",
+      "sop/*.md",
+      "evals/**",
+      "metrics/**",
+      "SOUL.md",
+      "skills/**"
+    ],
+    "privateState": [
+      "MEMORY.md",
+      "memory/private/**",
+      "*.log",
+      "logs/**",
+      "l4-improvement-trace.jsonl",
+      ".env*",
+      "vault/**"
+    ]
+  },
+  "allowDerivative": true,
+  "companySpec": {
+    "industryId": "custom",
+    "defaultNorthStar": "Deliver well-matched, authorized candidate shortlists faster while protecting privacy and keeping every external message human-approved.",
+    "controlPlane": {
+      "ceoBot": {
+        "ref": {
+          "templateId": "official/bot-ceo-l4",
+          "versionRange": "^1.0.0"
+        },
+        "displayNameTemplate": "AI Chief of Staff"
+      },
+      "metaBot": {
+        "ref": {
+          "templateId": "official/bot-meta-l5",
+          "versionRange": "^1.0.0"
+        },
+        "displayNameTemplate": "Business Review Coach",
+        "reviewSchedule": {
+          "enabled": true,
+          "cron": "35 22 * * *",
+          "timezone": "Asia/Shanghai"
+        },
+        "traceReadOnlyScope": {
+          "allowReadL4Trace": true,
+          "writeL4TraceForbidden": true,
+          "allowedArtifactTargets": [
+            "meta-artifacts/**"
+          ]
+        }
+      },
+      "governance": {
+        "safetyTier": "B",
+        "globalQuota": {
+          "dailyBudgetUsd": 18,
+          "maxConcurrentPipelines": 2,
+          "maxDailyDispatchesTotal": 40,
+          "budgetTimezone": "Asia/Shanghai"
+        },
+        "busDefaults": {
+          "defaultLeaseTtlSec": 900,
+          "defaultMaxRetries": 2,
+          "watchdogIntervalMinutes": 15,
+          "autoHealDailyCap": 8
+        },
+        "reflectionSchedule": {
+          "enabled": true,
+          "cron": "0 22 * * *",
+          "timezone": "Asia/Shanghai",
+          "templatePath": "control-plane/reflection.md"
+        },
+        "rsiHypothesisLedger": {
+          "enabled": true,
+          "ledgerRelativePath": "target/rsi-hypothesis-ledger.md",
+          "autoVerifyWindowHours": 72
+        }
+      },
+      "companyConfigSchema": [
+        {
+          "key": "companyName",
+          "type": "string",
+          "label": "Studio Name",
+          "description": "Display name for your recruiting studio.",
+          "required": true
+        },
+        {
+          "key": "workspacePath",
+          "type": "path",
+          "label": "Recruiting Workspace Folder",
+          "description": "Local folder for role profiles, authorized shortlists, and draft messages.",
+          "required": true
+        },
+        {
+          "key": "timezone",
+          "type": "string",
+          "label": "Schedule Timezone",
+          "description": "Timezone for interview reminders and weekly review check-ins.",
+          "required": false,
+          "default": "Asia/Shanghai"
+        },
+        {
+          "key": "dailyBudgetUsd",
+          "type": "number",
+          "label": "Daily Budget Limit (USD)",
+          "description": "Combined daily spending limit across sourcing prep and review notes.",
+          "required": false,
+          "default": 18
+        }
+      ],
+      "vaultSlots": [
+        {
+          "key": "RECRUITING_CALENDAR_TOKEN",
+          "label": "Calendar Connection",
+          "required": false,
+          "purpose": "Optional connection for scheduling approved interviews."
+        }
+      ]
+    },
+    "uses": {
+      "pipelines": [
+        {
+          "alias": "recruiting",
+          "ref": {
+            "templateId": "official/recruiting-boss",
+            "versionRange": "^1.0.0"
+          },
+          "required": true,
+          "defaultEnabled": true,
+          "paramBindings": {
+            "workspacePath": "{{company.workspacePath}}",
+            "timezone": "{{company.timezone}}",
+            "dailyBudgetUsd": "{{company.dailyBudgetUsd}}"
+          },
+          "botSharing": "isolated"
+        }
+      ]
+    },
+    "crossPipelineRelays": []
+  }
+}

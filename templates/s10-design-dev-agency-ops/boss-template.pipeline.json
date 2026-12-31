@@ -1,0 +1,294 @@
+{
+  "id": "official/agency-ops-boss",
+  "name": "Design & Dev Agency Ops",
+  "version": "1.0.0",
+  "engine": ">=2.0.0 <3.0.0",
+  "category": "operations",
+  "license": "lemonboss-free-v1",
+  "summary": "Turnkey S10 agency workflow covering lead clarification, quotes, milestone reports, client sign-off reminders, and portfolio case studies in local artifact mode.",
+  "parameters": [
+    {
+      "key": "workspacePath",
+      "type": "path",
+      "label": "Agency Workspace Folder",
+      "description": "Local folder for leads, quotes, weekly reports, reminders, and case drafts.",
+      "required": true
+    },
+    {
+      "key": "studioName",
+      "type": "string",
+      "label": "Studio Name",
+      "description": "Display name used on quote templates and client report drafts.",
+      "required": false,
+      "default": "Craft Design Studio"
+    },
+    {
+      "key": "timezone",
+      "type": "string",
+      "label": "Schedule Timezone",
+      "description": "Timezone for weekly client reports and payment follow-up drafts.",
+      "required": false,
+      "default": "Asia/Shanghai"
+    },
+    {
+      "key": "dailyBudgetUsd",
+      "type": "number",
+      "label": "Daily Budget Limit (USD)",
+      "description": "Daily spending limit for client operations and project tracking.",
+      "required": false,
+      "default": 20
+    }
+  ],
+  "connectors": [
+    {
+      "id": "feishu",
+      "required": false,
+      "scopes": [
+        "im:message:send"
+      ],
+      "purpose": "Optional internal notifications for weekly reports and quote approvals."
+    },
+    {
+      "id": "stripe",
+      "required": false,
+      "scopes": [
+        "invoices:read"
+      ],
+      "purpose": "Optional invoice status checks; not required for local offline use."
+    }
+  ],
+  "roles": [
+    {
+      "id": "lead-qualifier",
+      "label": "线索澄清 / Lead Qualifier",
+      "skill": "skills/lead-qualifier/SKILL.md",
+      "preferredAgents": [
+        "gemini",
+        "claude",
+        "codex"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "sales"
+    },
+    {
+      "id": "estimator",
+      "label": "工时报价 / Estimator",
+      "skill": "skills/estimator/SKILL.md",
+      "preferredAgents": [
+        "claude",
+        "codex",
+        "gemini"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "proposal"
+    },
+    {
+      "id": "project-manager",
+      "label": "项目周报 / Project Manager",
+      "skill": "skills/project-manager/SKILL.md",
+      "preferredAgents": [
+        "claude",
+        "gemini",
+        "codex"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "delivery"
+    },
+    {
+      "id": "account-manager",
+      "label": "验收回款 / Account Manager",
+      "skill": "skills/account-manager/SKILL.md",
+      "preferredAgents": [
+        "gemini",
+        "claude",
+        "codex"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "billing"
+    },
+    {
+      "id": "case-writer",
+      "label": "案例沉淀 / Case Writer",
+      "skill": "skills/case-writer/SKILL.md",
+      "preferredAgents": [
+        "gemini",
+        "claude",
+        "codex"
+      ],
+      "maxTurns": 10,
+      "optional": false,
+      "lane": "portfolio"
+    }
+  ],
+  "queues": [
+    {
+      "id": "leads",
+      "file": "docs/leads-and-quotes.md",
+      "schema": "agency-leads-v1"
+    },
+    {
+      "id": "milestones",
+      "file": "docs/project-milestones.md",
+      "schema": "agency-milestones-v1"
+    },
+    {
+      "id": "cases",
+      "file": "docs/case-studies.md",
+      "schema": "agency-cases-v1"
+    }
+  ],
+  "automations": [
+    {
+      "id": "weekly-milestone-report",
+      "type": "cron",
+      "expression": "0 17 * * 5",
+      "timezone": "{{timezone}}",
+      "role": "project-manager",
+      "enabled": true
+    }
+  ],
+  "permissions": {
+    "filesystem": [
+      "{{workspacePath}}",
+      "{{bossDir}}"
+    ],
+    "network": [],
+    "autoActions": [
+      "lead.score",
+      "design.draft",
+      "draft.generate",
+      "artifact.verify",
+      "queue.update",
+      "metrics.collect"
+    ],
+    "approvalRequired": [
+      "outreach.send",
+      "pricing_or_policy.change",
+      "publish.external",
+      "billing.refund",
+      "budget.override"
+    ]
+  },
+  "scaffold": [
+    "target/target.md",
+    "docs/leads-and-quotes.md",
+    "docs/project-milestones.md",
+    "docs/case-studies.md",
+    "artifacts/day1-lead-clarification-checklist.md",
+    "artifacts/day1-quote-proposal-template.md",
+    "artifacts/day1-milestone-billing-draft.md"
+  ],
+  "allowDerivative": true,
+  "changelog": "v1.0.0: Official S10 design and development agency template in zero-config local artifact mode.",
+  "pipeline": {
+    "schemaVersion": 1,
+    "id": "agency-ops-boss",
+    "name": "Design & Dev Agency Ops",
+    "version": "1.0.0",
+    "targetRef": "TARGET.md",
+    "deliveryContract": "artifact_only",
+    "limits": {
+      "maxDailyDispatches": 36,
+      "budgetTimezone": "Asia/Shanghai",
+      "circuitBreakerMaxAttempts": 2,
+      "maxLoadPerCore": 3,
+      "watchdogIntervalMinutes": 15,
+      "replenishNoGapLimit": 2
+    },
+    "roles": {
+      "lead-qualifier": {
+        "botId": "bot-agency-lead-qualifier",
+        "model": "flash_lite",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      },
+      "estimator": {
+        "botId": "bot-agency-estimator",
+        "model": "pro",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      },
+      "project-manager": {
+        "botId": "bot-agency-pm",
+        "model": "flash",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      },
+      "account-manager": {
+        "botId": "bot-agency-account-manager",
+        "model": "flash",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      },
+      "case-writer": {
+        "botId": "bot-agency-case-writer",
+        "model": "flash",
+        "maxTurns": 10,
+        "maxAgeDays": 7,
+        "subagentPolicy": "off"
+      }
+    },
+    "stages": [
+      {
+        "id": "lead-intake",
+        "priority": 10,
+        "role": "lead-qualifier",
+        "guard": {
+          "queueNonEmpty": "lead-inbox"
+        },
+        "outputQueue": "estimate-queue"
+      },
+      {
+        "id": "estimate-proposal",
+        "priority": 20,
+        "role": "estimator",
+        "guard": {
+          "queueNonEmpty": "estimate-queue"
+        },
+        "approvalGate": "mandatory",
+        "outputQueue": "active-projects-queue"
+      },
+      {
+        "id": "milestone-tracking",
+        "priority": 30,
+        "role": "project-manager",
+        "guard": {
+          "queueNonEmpty": "active-projects-queue"
+        },
+        "outputQueue": "delivery-review-queue"
+      },
+      {
+        "id": "acceptance-and-billing",
+        "priority": 40,
+        "role": "account-manager",
+        "guard": {
+          "queueNonEmpty": "delivery-review-queue"
+        },
+        "approvalGate": "mandatory",
+        "outputQueue": "completed-projects-queue"
+      },
+      {
+        "id": "case-study-wrap",
+        "priority": 50,
+        "role": "case-writer",
+        "trigger": {
+          "afterStage": "acceptance-and-billing",
+          "delayHours": [
+            24
+          ]
+        },
+        "outputQueue": "lead-inbox",
+        "canProposePipelineRevision": true,
+        "updatesTargetNotes": true
+      }
+    ]
+  }
+}
