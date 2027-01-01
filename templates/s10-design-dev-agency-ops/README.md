@@ -2,7 +2,7 @@
 
 Zero-config design and development agency workflow and five-layer RSI company blueprint covering lead intake through milestone billing and portfolio case studies for **LemonBoss v2.7.0** (macOS 13+ desktop, local-first BYO).
 
-[Download LemonBoss for macOS](https://boss.lemonai.ai/download/?utm_source=github&utm_medium=readme&utm_campaign=202701_rsi_templates&utm_content=s10_readme_download&utm_term=en) · [Read the S05/S06/S10 Guide](https://boss.lemonai.ai/guides/industry-templates-s05-s10/?utm_source=github&utm_medium=readme&utm_campaign=202701_rsi_templates&utm_content=s10_readme_guide&utm_term=en)
+[Download LemonBoss for macOS](https://boss.lemonai.ai/download/?utm_source=github&utm_medium=community&utm_campaign=202701_rsi_templates&utm_content=s10_readme_download&utm_term=en) · [Read the S05/S06/S10 Guide](https://boss.lemonai.ai/guides/industry-templates-s05-s10/?utm_source=github&utm_medium=community&utm_campaign=202701_rsi_templates&utm_content=s10_readme_guide&utm_term=en)
 
 ## Artifacts in This Folder
 
