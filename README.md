@@ -1,6 +1,6 @@
 # LemonBoss RSI AI Company Templates
 
-Official public **MIT starter repo** of **`.lbtemplate`** packages and inspectable JSON snapshots for **LemonBoss** (current shipped desktop release: **`v2.8.0`**; `.lbtemplate` reference exports below are from `v2.7.0`, and `S06`/`S07`/`S10` ship as `bundled_official` in `v2.7.0` and `v2.8.0`) — local-first, BYO-model (free forever) AI company templates built for **macOS 13+ desktop** (Apple Silicon `arm64` and Intel `x64`, Apple-notarized installers).
+Official public **MIT starter repo** of **`.lbtemplate`** packages and inspectable JSON snapshots for **LemonBoss** (current shipped desktop release: **`v2.9.0`**; `.lbtemplate` reference exports below are from `v2.7.0`, and `S06`/`S07`/`S10` ship as `bundled_official` in `v2.7.0`–`v2.9.0`) — local-first, BYO-model (free forever) AI company templates built for **macOS 13+ desktop** (Apple Silicon `arm64` and Intel `x64`, Apple-notarized installers).
 
 > **Platform & privacy note:** LemonBoss is a **macOS 13+ desktop application** (Apple Silicon & Intel). It runs local-first with your own models (BYO) and keeps deliverables in your chosen local workspace folder. No external hosting, recruiting, or finance account is required to run Day-1 workflows.
 
@@ -20,11 +20,11 @@ Want to see how a local-first AI company blueprint works before downloading the 
    unzip -l templates/s06-open-source-community-release-ops/oss-community-boss.lbtemplate
    unzip -l templates/s06-open-source-community-release-ops/company-oss-community.lbtemplate
    ```
-3. **Minute 3 — Launch in `artifact_only` mode on macOS 13+:** Install LemonBoss **`v2.8.0`** ([download page](https://boss.lemonai.ai/download/?utm_source=github&utm_medium=community&utm_campaign=202701_rsi_templates&utm_content=walkthrough_min3_download&utm_term=en) · [public release notes](https://github.com/hexdocom/lemonboss-releases/releases/tag/v2.8.0-lemonboss.20261231)), open **Explore**, choose **S06**, **S07**, or **S10**, pick a local workspace folder, and start generating Day-1 Markdown drafts with external connectors turned off.
+3. **Minute 3 — Launch in `artifact_only` mode on macOS 13+:** Install LemonBoss **`v2.9.0`** ([download page](https://boss.lemonai.ai/download/?utm_source=github&utm_medium=community&utm_campaign=202701_rsi_templates&utm_content=walkthrough_min3_download&utm_term=en) · [public release notes](https://github.com/hexdocom/lemonboss-releases/releases/tag/v2.9.0-lemonboss.20270101)), open **Explore**, choose **S06**, **S07**, or **S10**, pick a local workspace folder, and start generating Day-1 Markdown drafts with external connectors turned off.
 
 ---
 
-## Included Templates (v2.7.0 Reference Exports · Compatible with v2.7.0 / v2.8.0)
+## Included Templates (v2.7.0 Reference Exports · Compatible with v2.7.0–v2.9.0)
 
 Each scenario ships **two real `.lbtemplate` archives** (standard ZIP archives using `boss-template.json` + `pipeline.json`) **plus** readable JSON snapshots (`boss-template.pipeline.json`, `pipeline.json`, and `boss-template.company.json`) so you can audit every role, queue, connector, and approval gate directly on GitHub:
 
@@ -39,13 +39,13 @@ Each scenario ships **two real `.lbtemplate` archives** (standard ZIP archives u
 
 ---
 
-## How to Use These Templates in LemonBoss (v2.7.0 / v2.8.0)
+## How to Use These Templates in LemonBoss (v2.7.0–v2.9.0)
 
 ### Option 1 — Instant launch inside LemonBoss (bundled official catalog)
 
-S06, S07, and S10 ship inside the official LemonBoss `v2.7.0 / v2.8.0` desktop catalog (`bundled_official`):
+S06, S07, and S10 ship inside the official LemonBoss `v2.7.0–v2.9.0` desktop catalog (`bundled_official`):
 
-1. Install **LemonBoss v2.8.0** for macOS from the [download page](https://boss.lemonai.ai/download/?utm_source=github&utm_medium=community&utm_campaign=202701_rsi_templates&utm_content=root_hero_download&utm_term=en).
+1. Install **LemonBoss v2.9.0** for macOS from the [download page](https://boss.lemonai.ai/download/?utm_source=github&utm_medium=community&utm_campaign=202701_rsi_templates&utm_content=root_hero_download&utm_term=en).
 2. Open **Explore** in the desktop app.
 3. Choose **Open-Source Community & Release Ops (S06)**, **Recruiting Studio (S07)**, or **Design & Dev Agency Ops (S10)** (either the standalone workflow or the full RSI company blueprint).
 4. Review the permission checklist (automated actions vs actions that always wait for your approval) and pick a local workspace folder.
@@ -62,7 +62,7 @@ unzip -l templates/s06-open-source-community-release-ops/company-oss-community.l
 
 You can also open `boss-template.pipeline.json`, `pipeline.json`, and `boss-template.company.json` directly on GitHub or in any editor to audit roles, queues, connectors, and approval gates.
 
-> **Signature verification notice (v2.7.0 / v2.8.0 security policy):** External `.lbtemplate` files loaded from `local_cache` require a valid Ed25519 `signature.sig` verified against a trusted keyring; unsigned external packages are blocked by LemonBoss (`UNSIGNED_PACKAGE`). Unsigned archives in this repository were exported from `v2.7.0` and are provided for transparent auditing, diffing, and customization reference. Use **Option 1 (Explore)** (`bundled_official`) for immediate one-click launch without manual key setup.
+> **Signature verification notice (v2.7.0–v2.9.0 security policy):** External `.lbtemplate` files loaded from `local_cache` require a valid Ed25519 `signature.sig` verified against a trusted keyring; unsigned external packages are blocked by LemonBoss (`UNSIGNED_PACKAGE`). Unsigned archives in this repository were exported from `v2.7.0` and are provided for transparent auditing, diffing, and customization reference. Use **Option 1 (Explore)** (`bundled_official`) for immediate one-click launch without manual key setup.
 
 ---
 
@@ -96,7 +96,8 @@ Copy-paste Markdown snippet for docs, newsletters, or awesome-lists:
 ## Guides & References
 
 - [Free Browser Tool: Org Blueprint Generator](https://boss.lemonai.ai/tools/org-blueprint-generator/?utm_source=github&utm_medium=community&utm_campaign=202701_rsi_templates&utm_content=root_guides_tool&utm_term=en)
-- [LemonBoss v2.8.0 Public Release Notes (macOS)](https://github.com/hexdocom/lemonboss-releases/releases/tag/v2.8.0-lemonboss.20261231)
+- [LemonBoss v2.9.0 Public Release Notes (macOS)](https://github.com/hexdocom/lemonboss-releases/releases/tag/v2.9.0-lemonboss.20270101)
+- [10-Minute macOS Seed Quickstart (v2.9.0)](./docs/macos-seed-quickstart.md)
 - [Industry Templates Guide (S05 / S06 / S10)](https://boss.lemonai.ai/guides/industry-templates-s05-s10/?utm_source=github&utm_medium=community&utm_campaign=202701_rsi_templates&utm_content=root_guide_s05_s10&utm_term=en)
 - [Industry Templates Guide (S07 / S08 / S09)](https://boss.lemonai.ai/guides/industry-templates-s07-s09/?utm_source=github&utm_medium=community&utm_campaign=202701_rsi_templates&utm_content=root_guide_s07_s09&utm_term=en)
 - [Contributing sanitized templates](./CONTRIBUTING.md)
